@@ -1,17 +1,19 @@
+import { useState } from "react";
 import "./App.css";
 
 function App() {
+  const [greeting, setGreeting] = useState("Greeting Message");
+  const [input, setInput] = useState("");
+
   return (
     <div className="App">
-      <div className="greeting-container">Greeting Message</div>
-      <div className="input-container">
-        <label htmlFor="greeting-message">New Greeting Message</label>
-        <input id="greeting-message" type="text" />
-      </div>
-
-      <div className="buttons">
-        <button>Update text</button>
-      </div>
+      <div className="greeting-container">{greeting}</div>
+      <input
+        type="text"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+      />
+      <button onClick={() => setGreeting(input)}>Update text</button>
     </div>
   );
 }
